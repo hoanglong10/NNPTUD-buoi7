@@ -1,0 +1,48 @@
+### Test Reservation APIs
+### Cần có Authorization token trong headers
+
+### 1. Get all reservations của user
+GET http://localhost:3000/api/v1/reservations/
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+### 2. Get 1 reservation cụ thể
+GET http://localhost:3000/api/v1/reservations/RESERVATION_ID_HERE
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+### 3. Reserve toàn bộ cart
+POST http://localhost:3000/api/v1/reservations/reserveACart/
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+###
+
+### 4. Reserve items cụ thể
+POST http://localhost:3000/api/v1/reservations/reserveItems/
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "product": "PRODUCT_ID_1",
+      "quantity": 2
+    },
+    {
+      "product": "PRODUCT_ID_2", 
+      "quantity": 1
+    }
+  ]
+}
+
+###
+
+### 5. Cancel reservation
+POST http://localhost:3000/api/v1/reservations/cancelReserve/RESERVATION_ID_HERE
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+###
